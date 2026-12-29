@@ -1,0 +1,158 @@
+// Shared layout for the Biblical Hebrew reading exercises.
+//
+// Compile from the repository root (see README.md):
+//   typst compile --root . --font-path fonts exercises/<file>.typ pdf/<file>.pdf
+
+#let heb-font = "Noto Serif Hebrew"   // fonts/NotoSerifHebrew-*.ttf
+#let lat-font = "Libertinus Serif"    // built into Typst
+
+#let accent = rgb("#8b2f1c")
+#let shade = rgb("#f6f1e7")
+#let rule-color = luma(205)
+
+// Hebrew letters, points, maqqef, sof pasuq and presentation forms.
+#let heb-chars = "\u{0590}-\u{05FF}\u{FB1D}-\u{FB4F}"
+#let heb-word = "[" + heb-chars + "]+"
+#let heb-run = regex(heb-word + "( " + heb-word + ")*")
+
+// ---------------------------------------------------------------------------
+// Small helpers
+
+// A verse number inside Hebrew text.
+#let vnum(n) = text(
+  font: lat-font, size: 0.5em, weight: "bold", fill: accent, baseline: -0.6em, str(n),
+)
+
+// A right-to-left Hebrew paragraph (or several).
+#let hebrew(size: 15pt, leading: 0.9em, body) = {
+  set text(lang: "he", size: size)
+  set par(justify: true, leading: leading, spacing: 0.9em)
+  body
+}
+
+// The passage, one paragraph per verse.
+// `verses` is an array of (number, text) pairs.
+#let passage(verses, size: 16pt) = block(
+  width: 100%, fill: shade, radius: 4pt, inset: (x: 18pt, y: 16pt), breakable: false,
+  hebrew(size: size, leading: 1.05em,
+    verses.map(((n, t)) => [#vnum(n)#h(0.3em)#t]).join(parbreak())),
+)
+
+// One verse, shown again at the head of its notes.
+#let verse-head(n, t) = block(
+  width: 100%, fill: shade, radius: 3pt, inset: (x: 14pt, y: 10pt),
+  above: 1.6em, below: 1em, breakable: false,
+  grid(columns: (1fr, auto), column-gutter: 12pt, align: horizon,
+    hebrew(size: 14pt, t),
+    text(font: lat-font, weight: "bold", fill: accent, size: 10pt)[v. #n]),
+)
+
+// A note on one form: the form, its parsing, a gloss and an explanation.
+#let form(heb, parse, gloss: none, body) = block(
+  breakable: false, above: 0.85em, below: 0.85em,
+  grid(columns: (3.3cm, 1fr), column-gutter: 1em,
+    align(right, text(size: 1.12em, heb)),
+    {
+      text(fill: accent, weight: "bold", parse)
+      if gloss != none [ #h(0.2em) ‘#emph(gloss)’]
+      if body != [] { linebreak(); body }
+    }),
+)
+
+// "Already met" line at the end of a verse's notes.
+#let met(body) = block(above: 0.85em, below: 0.85em,
+  grid(columns: (3.3cm, 1fr), column-gutter: 1em,
+    align(right, text(size: 0.9em, fill: luma(110), style: "italic")[already met]),
+    text(fill: luma(60), body)))
+
+// A grammar box.
+#let gbox(label, title, body) = block(
+  width: 100%, fill: shade, stroke: (left: 2.5pt + accent),
+  inset: (x: 13pt, y: 11pt), above: 1.2em, below: 1.2em, breakable: false,
+  [#text(weight: "bold", fill: accent)[#label #h(0.4em) #title] #v(0.15em) #body],
+)
+
+// A plain table with light rules, used inside grammar boxes and exercises.
+#let ltable(columns: auto, align: left, ..cells) = table(
+  columns: columns, align: align, inset: (x: 6pt, y: 5pt),
+  stroke: (x, y) => (bottom: 0.5pt + rule-color, top: if y == 0 { 0.5pt + rule-color }),
+  ..cells,
+)
+
+// Vocabulary: rows made with `vw`, sections with `vsec`.
+#let star = text(fill: accent)[★]
+#let vsec(title) = (table.cell(colspan: 5, align: left, inset: (top: 10pt, bottom: 4pt, x: 4pt),
+  text(weight: "bold", fill: accent, title)),)
+#let vw(heb, kind, meaning, verses, common: false) = (
+  if common { star } else { [] },
+  align(right, text(size: 1.1em, heb)),
+  text(size: 0.9em, fill: luma(80), kind),
+  meaning,
+  text(size: 0.85em, fill: luma(100), verses),
+)
+#let vocab(..rows) = table(
+  columns: (1em, auto, auto, 1fr, auto),
+  align: (center + horizon, right + horizon, left + horizon, left + horizon, right + horizon),
+  inset: (x: 4pt, y: 4.5pt),
+  stroke: (x, y) => (bottom: 0.4pt + rule-color),
+  table.header(
+    [], [], [], text(size: 0.85em, fill: luma(100))[meaning],
+    text(size: 0.85em, fill: luma(100))[verses]),
+  ..rows.pos().flatten(),
+)
+
+// An exercise heading inside section 6.
+#let task(label, title) = block(above: 1.4em, below: 0.7em, sticky: true,
+  text(weight: "bold")[#text(fill: accent, label) #h(0.3em) #title])
+
+// ---------------------------------------------------------------------------
+// The document
+
+#let exercise(number: none, title: "", reference: "", subtitle: none, body) = {
+  set document(title: [Exercise #number: #title (#reference)])
+  set page(
+    paper: "a4",
+    margin: (x: 2.2cm, top: 2.5cm, bottom: 2.3cm),
+    header: context {
+      if counter(page).get().first() > 1 {
+        set text(size: 8.5pt, fill: luma(110))
+        smallcaps[Biblical Hebrew reading exercises]
+        h(1fr)
+        [Exercise #number · #reference]
+      }
+    },
+    footer: context align(center, text(size: 8.5pt, fill: luma(110),
+      counter(page).display())),
+  )
+  set text(
+    font: ((name: heb-font, covers: regex("[" + heb-chars + "]")), lat-font),
+    size: 10.5pt, lang: "en",
+  )
+  set par(justify: true, leading: 0.75em, spacing: 1.1em)
+  // Hebrew looks small next to Latin type of the same size.
+  show heb-run: set text(size: 1.2em)
+
+  set heading(numbering: "1")
+  show heading.where(level: 1): it => block(above: 2em, below: 1em, sticky: true, {
+    set text(size: 13pt, weight: "bold", fill: accent)
+    if it.numbering != none { counter(heading).display() + h(0.6em) }
+    it.body
+  })
+  set list(indent: 0.4em, body-indent: 0.5em)
+  set enum(indent: 0.4em, body-indent: 0.5em)
+
+  // Title block
+  block(below: 1.6em, {
+    text(size: 9pt, fill: luma(110), tracking: 0.04em,
+      smallcaps[Biblical Hebrew reading exercises · Exercise #number])
+    v(0.2em)
+    text(size: 22pt, weight: "bold", title)
+    v(-0.2em)
+    text(size: 13pt, fill: accent, reference)
+    if subtitle != none { v(0.1em); text(size: 9.5pt, fill: luma(90), subtitle) }
+    v(0.3em)
+    line(length: 100%, stroke: 0.6pt + accent)
+  })
+
+  body
+}
