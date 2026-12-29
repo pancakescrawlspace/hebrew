@@ -25,6 +25,7 @@ exercises and an answer key.
 | 2 | 1 Kings 3:16–22 | Two mothers before King Solomon | [pdf/02-1kings-3.pdf](pdf/02-1kings-3.pdf) |
 | 3 | 1 Kings 17:8–14 | Elijah and the widow of Zarephath | [pdf/03-1kings-17.pdf](pdf/03-1kings-17.pdf) |
 | 4 | 2 Kings 5:9–14 | Naaman washes in the Jordan | [pdf/04-2kings-5.pdf](pdf/04-2kings-5.pdf) |
+| 5 | 1 Samuel 17:48–51 | David and Goliath | [pdf/05-1samuel-17.pdf](pdf/05-1samuel-17.pdf) |
 
 #### Building
 

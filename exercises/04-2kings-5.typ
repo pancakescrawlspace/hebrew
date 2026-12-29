@@ -196,35 +196,19 @@ vv. 9 and 12 the traditional reading is printed (see the notes).]
   ),
 )
 
-#heading(numbering: none)[Short verb forms in this passage]
-
-#block(breakable: false)[
-In these verbs a root letter is missing or hidden. Recognising the pattern leads you to the
-root.
-
-#v(0.3em)
-#{
-  let grp(t) = (table.cell(colspan: 4, align: left, inset: (top: 9pt, bottom: 4pt, x: 4pt),
-    text(weight: "bold", fill: accent, t)),)
-  let row(f, v, r, m) = (text(size: 1.12em, f), [#v], text(size: 1.05em, fill: accent, r), m)
-  table(
-    columns: (auto, auto, auto, 1fr), align: (right, center, right, left),
-    inset: (x: 6pt, y: 4.5pt), stroke: (x, y) => (bottom: 0.4pt + rule-color),
-    table.header([*form*], [*v.*], [*root*], [*recognise it by*]),
-    ..grp[First root letter י (and the verb הלך)],
-    ..row("וַיֵּרֶד", 14, "ירד", [tsere under the prefix, only two root letters]),
-    ..row("יֵצֵא", 11, "יצא", [tsere under the prefix, only two root letters]),
-    ..row("וַיֵּלֶךְ", 12, "הלך", [goes like a verb with first root letter י]),
-    ..grp[First root letter נ],
-    ..row("וַיִּגְּשׁוּ", 13, "נגשׁ", [dagesh in the first visible root letter]),
-    ..grp[Middle root letter ו or י (hollow verbs)],
-    ..row("וַיָּבֹא", 9, "בוא", [qamets under the prefix, two root letters]),
-    ..row("וְיָשֹׁב", 10, "שׁוב", [qamets under the prefix, two root letters]),
-    ..row("וַיָּשָׁב", 14, "שׁוב", [qamets under the prefix, two root letters]),
-    ..row("וְהֵנִיף", 11, "נוף", [Hiphil: prefix הֵ, hireq-yod between the two root letters]),
-    ..grp[Last root letter ה],
-    ..row("תַעֲשֶׂה", 13, "עשׂה", [yiqtol ending in segol-he]),
-    ..row("וַיִּפֶן", 12, "פנה", [wayyiqtol without the ending: only two root letters]),
-  )
-}
-]
+#weak-verbs(
+  ..wgroup[First root letter י (and the verb הלך)],
+  ..wrow("וַיֵּרֶד", 14, "ירד", [tsere under the prefix, only two root letters]),
+  ..wrow("יֵצֵא", 11, "יצא", [tsere under the prefix, only two root letters]),
+  ..wrow("וַיֵּלֶךְ", 12, "הלך", [goes like a verb with first root letter י]),
+  ..wgroup[First root letter נ],
+  ..wrow("וַיִּגְּשׁוּ", 13, "נגשׁ", [dagesh in the first visible root letter]),
+  ..wgroup[Middle root letter ו or י (hollow verbs)],
+  ..wrow("וַיָּבֹא", 9, "בוא", [qamets under the prefix, two root letters]),
+  ..wrow("וְיָשֹׁב", 10, "שׁוב", [qamets under the prefix, two root letters]),
+  ..wrow("וַיָּשָׁב", 14, "שׁוב", [qamets under the prefix, two root letters]),
+  ..wrow("וְהֵנִיף", 11, "נוף", [Hiphil: prefix הֵ, hireq-yod between the two root letters]),
+  ..wgroup[Last root letter ה],
+  ..wrow("תַעֲשֶׂה", 13, "עשׂה", [yiqtol ending in segol-he]),
+  ..wrow("וַיִּפֶן", 12, "פנה", [wayyiqtol without the ending: only two root letters]),
+)

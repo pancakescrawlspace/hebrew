@@ -213,3 +213,24 @@
 
   body
 }
+
+// The closing table of weak verb forms (exercise 4 on): rows made with `wgroup` and `wrow`.
+#let wgroup(title) = (table.cell(colspan: 4, align: left, inset: (top: 9pt, bottom: 4pt, x: 4pt),
+  text(weight: "bold", fill: accent, title)),)
+#let wrow(form, verses, root, hint) = (
+  text(size: 1.12em, form), [#verses], text(size: 1.05em, fill: accent, root), hint)
+#let weak-verbs(..rows) = {
+  heading(numbering: none)[Short verb forms in this passage]
+  block(breakable: false)[
+    In these verbs a root letter is missing or hidden. Recognising the pattern leads you to
+    the root.
+
+    #v(0.3em)
+    #table(
+      columns: (auto, auto, auto, 1fr), align: (right, center, right, left),
+      inset: (x: 6pt, y: 4.5pt), stroke: (x, y) => (bottom: 0.4pt + rule-color),
+      table.header([*form*], [*v.*], [*root*], [*recognise it by*]),
+      ..rows.pos(),
+    )
+  ]
+}
