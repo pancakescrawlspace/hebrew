@@ -2,8 +2,9 @@
 
 Biblical Hebrew reading exercises for beginners, typeset with [Typst](https://typst.app).
 
-Each exercise takes a short narrative passage (about seven verses) from the historical books,
-printed with vowel points but without cantillation marks.
+Each exercise takes a short passage (about seven verses), printed with vowel points but
+without cantillation marks. Exercises 1–5 are stories from the historical books; exercise 6
+is a psalm, printed as poetry, each verse in its two halves.
 
 From exercise 2 on, the helps are kept short:
 
@@ -26,6 +27,7 @@ exercises and an answer key.
 | 3 | 1 Kings 17:8–14 | Elijah and the widow of Zarephath | [pdf/03-1kings-17.pdf](pdf/03-1kings-17.pdf) |
 | 4 | 2 Kings 5:9–14 | Naaman washes in the Jordan | [pdf/04-2kings-5.pdf](pdf/04-2kings-5.pdf) |
 | 5 | 1 Samuel 17:48–51 | David and Goliath | [pdf/05-1samuel-17.pdf](pdf/05-1samuel-17.pdf) |
+| 6 | Psalm 121 | I lift up my eyes to the hills | [pdf/06-psalm-121.pdf](pdf/06-psalm-121.pdf) |
 
 #### Building
 

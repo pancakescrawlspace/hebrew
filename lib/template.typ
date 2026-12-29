@@ -125,6 +125,8 @@
 //   verbs: array of (form, root, meaning)
 //   notes: array of content
 // Words and verbs are listed in the order of the text.
+// For poetry, `heb` is an array of lines (cola): the first starts at the margin, the others
+// are indented. `title` is an optional first line, such as a psalm's superscription.
 
 #let help-head(t) = block(below: 0.45em,
   text(size: 7.5pt, weight: "bold", fill: accent, tracking: 0.08em, upper(t)))
@@ -135,10 +137,18 @@
   ..rows.flatten(),
 )
 
-#let study-verse(n, heb, words: (), verbs: (), notes: (), size: 15pt) = {
+#let study-verse(n, heb, title: none, words: (), verbs: (), notes: (), size: 15pt) = {
+  let body = if type(heb) == array {
+    // The verse number gets a fixed width, so that all first halves line up.
+    let lines = heb.enumerate().map(((i, l)) => if i == 0 { l } else [#h(3.5em)#l])
+    if title != none { lines.insert(0, title) }
+    set par(justify: false)
+    lines.enumerate().map(((i, l)) =>
+      if i == 0 [#box(width: 1.3em, vnum(n))#l] else [#h(1.3em)#l]).join(linebreak())
+  } else [#vnum(n)#h(0.3em)#heb]
   block(width: 100%, fill: shade, radius: 3pt, inset: (x: 14pt, y: 11pt),
     above: 2.2em, below: 0.9em, sticky: true, breakable: false,
-    hebrew(size: size, leading: 1em)[#vnum(n)#h(0.3em)#heb])
+    hebrew(size: size, leading: 1em, body))
   set text(size: 9.5pt)
   block(breakable: false, below: 0.6em, {
     set par(justify: false, leading: 0.55em)
