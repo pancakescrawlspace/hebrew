@@ -119,6 +119,50 @@
   text(weight: "bold")[#text(fill: accent, label) #h(0.3em) #title])
 
 // ---------------------------------------------------------------------------
+// One verse with its helps directly underneath (exercise 4 on).
+//
+//   words: array of (hebrew, meaning)
+//   verbs: array of (form, root, meaning)
+//   notes: array of content
+// Words and verbs are listed in the order of the text.
+
+#let help-head(t) = block(below: 0.45em,
+  text(size: 7.5pt, weight: "bold", fill: accent, tracking: 0.08em, upper(t)))
+
+#let help-table(columns, align, rows) = table(
+  columns: columns, align: align, inset: (x: 4pt, y: 3.4pt),
+  stroke: (x, y) => (bottom: 0.4pt + rule-color, top: if y == 0 { 0.4pt + rule-color }),
+  ..rows.flatten(),
+)
+
+#let study-verse(n, heb, words: (), verbs: (), notes: (), size: 15pt) = {
+  block(width: 100%, fill: shade, radius: 3pt, inset: (x: 14pt, y: 11pt),
+    above: 2.2em, below: 0.9em, sticky: true, breakable: false,
+    hebrew(size: size, leading: 1em)[#vnum(n)#h(0.3em)#heb])
+  set text(size: 9.5pt)
+  block(breakable: false, below: 0.6em, {
+    set par(justify: false, leading: 0.55em)
+    grid(columns: (1fr, 1.1fr), column-gutter: 1.6em,
+      {
+        help-head[Words]
+        help-table((auto, 1fr), (right + horizon, left + horizon),
+          words.map(((w, m)) => (text(size: 1.15em, w), m)))
+      },
+      {
+        help-head[Verbs #h(0.5em) form · root · meaning]
+        help-table((auto, auto, 1fr), (right + horizon, right + horizon, left + horizon),
+          verbs.map(((f, r, m)) => (text(size: 1.15em, f), text(size: 1.05em, fill: accent, r), m)))
+      },
+    )
+  })
+  set par(leading: 0.6em)
+  for note in notes {
+    block(above: 0.55em, below: 0.55em, grid(columns: (1em, 1fr),
+      text(fill: accent, size: 0.75em, baseline: -0.1em)[■], note))
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The document
 
 #let exercise(number: none, title: "", reference: "", subtitle: none, body) = {
