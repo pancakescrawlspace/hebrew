@@ -8,3 +8,9 @@ for f in exercises/*.typ; do
   echo "typst: $f -> $out"
   typst compile --root . --font-path fonts "$f" "$out"
 done
+
+# The font comparison needs the candidate fonts (tools/get-candidate-fonts.sh).
+if [ -d fonts/candidates ]; then
+  echo "typst: font-comparison.typ -> pdf/font-comparison.pdf"
+  typst compile --root . --font-path fonts font-comparison.typ pdf/font-comparison.pdf
+fi

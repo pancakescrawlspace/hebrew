@@ -3,7 +3,20 @@
 // Compile from the repository root (see README.md):
 //   typst compile --root . --font-path fonts exercises/<file>.typ pdf/<file>.pdf
 
-#let heb-font = "Noto Serif Hebrew"   // fonts/NotoSerifHebrew-*.ttf
+// Hebrew font: Ezra SIL (fonts/EzraSIL.ttf, modelled on the BHS) unless overridden with
+//   typst compile --input heb-font="SBL Hebrew" ...
+#let heb-font = sys.inputs.at("heb-font", default: "Ezra SIL")
+// Hebrew size relative to the Latin text; these give every font the same letter height
+// (measured on ה, מ, ש). The other fonts are compared in font-comparison.typ.
+#let heb-scales = (
+  "Ezra SIL": 1.0em,
+  "SBL Hebrew": 1.23em,
+  "Taamey Ashkenaz": 1.19em,
+  "Taamey D": 1.26em,
+  "Keter YG": 1.22em,
+  "Noto Serif Hebrew": 1.09em,
+)
+#let heb-scale = heb-scales.at(heb-font, default: 1.0em)
 #let lat-font = "Libertinus Serif"    // built into Typst
 
 #let accent = rgb("#8b2f1c")
@@ -129,8 +142,8 @@
     size: 10.5pt, lang: "en",
   )
   set par(justify: true, leading: 0.75em, spacing: 1.1em)
-  // Hebrew looks small next to Latin type of the same size.
-  show heb-run: set text(size: 1.2em)
+  // Match the Hebrew to the Latin type (fonts differ in size per point).
+  show heb-run: set text(size: heb-scale)
 
   set heading(numbering: "1")
   show heading.where(level: 1): it => block(above: 2em, below: 1em, sticky: true, {

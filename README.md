@@ -20,17 +20,25 @@ Each exercise takes a short narrative passage (about seven verses) and gives:
 Requires Typst (tested with 0.15). From the repository root:
 
 ```sh
-./build.sh                       # all exercises -> pdf/
+./build.sh                       # all exercises (and the font comparison) -> pdf/
 typst watch --root . --font-path fonts exercises/01-1samuel-3.typ pdf/01-1samuel-3.pdf
 ```
+
+To set the Hebrew in another font: `--input heb-font="SBL Hebrew"` (any font in the comparison).
 
 #### Layout
 
 - `lib/template.typ`: page layout and helpers (passage, vocabulary table, grammar boxes, form notes).
 - `exercises/`: one `.typ` file per exercise.
-- `fonts/`: Noto Serif Hebrew (SIL Open Font License, see `fonts/OFL.txt`), used for all Hebrew.
-  Latin text uses Libertinus Serif, which is built into Typst.
-- `pdf/`: compiled exercises.
+- `fonts/`: Ezra SIL 2.51, used for all Hebrew. It is modelled on the type of the Biblia Hebraica
+  Stuttgartensia (SIL Open Font License, with MIT-licensed layout code; see
+  `fonts/EzraSIL-LICENSE.txt`). Latin text uses Libertinus Serif, which is built into Typst.
+- `pdf/`: compiled exercises, and `font-comparison.pdf`.
+- `font-comparison.typ`: specimens of six Hebrew fonts (Ezra SIL, SBL Hebrew, Taamey Ashkenaz,
+  Taamey D, Keter YG, Noto Serif Hebrew). Run `tools/get-candidate-fonts.sh` first: it puts the
+  fonts other than Ezra SIL into `fonts/candidates/`, which is not committed (several are GPL).
+  SBL Hebrew must be downloaded by hand into `~/Downloads` from
+  <https://www.sbl-site.org/educational/BiblicalFonts_SBLHebrew.aspx>.
 
 #### Sources
 
