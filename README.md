@@ -2,18 +2,23 @@
 
 Biblical Hebrew reading exercises for beginners, typeset with [Typst](https://typst.app).
 
-Each exercise takes a short narrative passage (about seven verses) and gives:
+Each exercise takes a short narrative passage (about seven verses) from the historical books,
+printed with vowel points but without cantillation marks.
 
-1. the text, with vowel points but without cantillation marks;
-2. the vocabulary of the passage, with the most common words marked;
-3. short grammar boxes on the forms that occur;
-4. verse-by-verse notes that parse and explain every verb form and other difficult words;
-5. exercises (reading, parsing, comprehension, translation, writing Hebrew);
-6. an answer key with a translation.
+From exercise 2 on, the helps are kept short:
+
+1. vocabulary: the less common words only;
+2. verb hints: the root of every verb, the stem when it is not the Qal, and the meaning when it
+   is not what the Qal would lead you to expect;
+3. grammar notes on the difficult places in the passage.
+
+Exercise 1 is a fuller version: it adds grammar boxes, verse-by-verse notes on every verb form,
+exercises and an answer key.
 
 | # | Passage | Title | PDF |
 |---|---------|-------|-----|
 | 1 | 1 Samuel 3:4–10 | The LORD calls Samuel | [pdf/01-1samuel-3.pdf](pdf/01-1samuel-3.pdf) |
+| 2 | 1 Kings 3:16–22 | Two mothers before King Solomon | [pdf/02-1kings-3.pdf](pdf/02-1kings-3.pdf) |
 
 #### Building
 
