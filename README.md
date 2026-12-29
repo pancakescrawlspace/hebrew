@@ -19,6 +19,7 @@ exercises and an answer key.
 |---|---------|-------|-----|
 | 1 | 1 Samuel 3:4–10 | The LORD calls Samuel | [pdf/01-1samuel-3.pdf](pdf/01-1samuel-3.pdf) |
 | 2 | 1 Kings 3:16–22 | Two mothers before King Solomon | [pdf/02-1kings-3.pdf](pdf/02-1kings-3.pdf) |
+| 3 | 1 Kings 17:8–14 | Elijah and the widow of Zarephath | [pdf/03-1kings-17.pdf](pdf/03-1kings-17.pdf) |
 
 #### Building
 
